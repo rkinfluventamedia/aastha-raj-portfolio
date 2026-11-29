@@ -1658,3 +1658,80 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Smooth interaction fixes v3 --- */
+html {
+  scroll-padding-top: 78px;
+}
+
+body {
+  overscroll-behavior-y: contain;
+}
+
+a,
+button,
+.button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.button,
+.site-nav a,
+.capability-card,
+.workflow-step,
+.profile-card,
+.content-card,
+.timeline,
+.rk-card,
+.contact-card {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.site-nav a:focus-visible,
+.button:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.reveal {
+  transition-duration: 620ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  will-change: auto;
+}
+
+.profile-card,
+.capability-card,
+.workflow-step,
+.content-card,
+.timeline,
+.rk-card,
+.contact-card {
+  transform: translateZ(0);
+}
+
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 68px;
+  }
+}
+
+@media (max-width: 540px) {
+  html {
+    scroll-padding-top: 58px;
+  }
+
+  .button:hover,
+  .capability-card:hover,
+  .workflow-step:hover {
+    transform: none;
+  }
+}
